@@ -154,33 +154,44 @@ header .media-icons{
     font-size: 22px;
     font-weight: 500;
     border-radius: 50%;
+    transition: all 0.3s ease;
 }
-.media-icons .facebook{
+
+.media-icons  .facebook a:link ,
+.media-icons  .facebook a:visited ,
+.media-icons  .facebook a:active {
+    text-decoration: none;
     color: rgb(25, 0, 255);
+    opacity: 0.7;
 }
-.media-icons .facebook:hover{
-    background: rgb(25, 0, 255);
-    color: #fff;
+.media-icons .facebook a:hover{
+    opacity: 1;
 }
-.media-icons .envelope{
-    color:rgb(92, 92, 241);
+.media-icons .envelope a:link,
+.media-icons .envelope a:visited,
+.media-icons .envelope a:active{
+    color:linear-gradient(135deg , rgb(70, 70, 214) 10%,rgb(205, 61, 61) 100%);
+    opacity: 0.7;
 }
-.media-icons .envelope:hover{
-    background: linear-gradient(135deg , rgb(70, 70, 214) 10%,rgb(205, 61, 61) 100%);
-    color: #fff;
+.media-icons .envelope a:hover{
+    opacity: 1;
 }
-.media-icons .insta{
+.media-icons .insta a:link,
+.media-icons .insta a:visited,
+.media-icons .insta a:active{
+    opacity: 0.7;
     color: rgb(234, 14, 154);
 }
-.media-icons .insta:hover{
-    color: #f2f2f2;
-    background: rgb(234, 14, 154);
+.media-icons .insta a:hover{
+    opacity: 1;
 
 }
-.media-icons .youtube{
+.media-icons .youtube a:link,
+.media-icons .youtube a:visited,
+.media-icons .youtube a:active{
     color: rgb(255, 0, 17);
+    opacity: 0.7;
 }
-.media-icons .youtube:hover{
-    color: #fff;
-    background: rgb(255, 0, 17);
+.media-icons .youtube a:hover{
+    opacity: 1;
 }
