@@ -1,0 +1,283 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+*{
+    margin : 0; /* Use 0 instead of 0% */
+    padding : 0; /* Use 0 instead of 0% */
+    box-sizing: border-box ;
+    font-family: 'poppins' ;
+}
+
+/* --- Global & Initial Setup (Desktop First) --- */
+html,body{
+    height: 100vh ;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    background: linear-gradient(180deg, #ff9a9e 10% , #f6146c 80% );
+}
+body::before,
+body::after{
+    content: '';
+    position: absolute;
+    left: 0;
+    top:0;
+    height: 100%;
+    width: 100%;
+    opacity: 0.4;
+}
+body::before{
+    clip-path: circle(30% at left 20%);
+    background: linear-gradient(135deg, #f6146c 10% ,#ff9a9e 100%);
+}
+body::after{
+    clip-path: circle(18% at right 90%);
+    background: linear-gradient(135deg, #f6146c 10% ,#ff9a9e 100%);
+}
+.container{
+    position: relative;
+    z-index: 10;
+    height: 99%;
+    width: 95%; /* Reduced width slightly for better fit */
+    max-width: 1200px; /* Added max-width for large screens */
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(5px);
+    margin: auto;
+    border-radius: 25px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+    border-top: 1px solid rgba(255, 255, 255, 0.5);
+    border-left: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+/* --- Header Styling --- */
+header{
+    width: 100%;
+    height: 100px ;
+    display: flex;
+    padding: 10px 40px;
+    justify-content: space-between; /* Use space-between for better alignment */
+    align-items: center;
+    border-radius: 25px;
+    background: rgba(255, 255, 255, 0.05);
+}
+header .logo{
+    height: 100%;
+    max-width: 150px; /* Set a max-width for the logo */
+    object-fit: contain;
+}
+header .logo a img{
+    height: 100%;
+    width: 100%;
+}
+header .menu{
+    /* desktop width */
+    width: 60%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 5px 25px;
+}
+header .menu li{
+    list-style: none;
+    margin: 0px 6px;
+}
+header .menu a{
+    text-decoration: none;
+    color: #000;
+    font-size: 17px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+header .menu a:hover{
+    color: #f2f2f2;
+    border-bottom: 2px solid #f2f2f2;
+}
+.buttons{
+    /* desktop width */
+    width: 15%; /* Reduced width */
+    display: flex;
+    justify-content: flex-end; /* Align button to the right */
+    align-items: center;
+}
+.buttons input{
+    color: #f2f2f2;
+    outline: none;
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 17px;
+    font-weight: 500;
+    padding:6px 12px ;
+    background: linear-gradient(135deg, #f6146c 10% ,#ff9a9e 100%);
+}
+.buttons input:hover{
+    transform: scale(0.97);
+    background: #f2f2f2;
+    color: #f6146c;
+    border: 2px solid rgb(233, 176, 185);
+}
+
+/* --- Content Styling --- */
+.content{
+    height: calc(99% - 100px); /* Fill remaining height */
+    display: flex;
+    justify-content: space-around;
+    align-items: center; /* Vertically center content */
+}
+.content .text-content{
+    width: 50%;
+    padding: 30px 50px;
+}
+.text-content h2{
+    font-size: 27px;
+    font-weight: 600;
+    color: #fff;
+}
+.text-content h3{
+    font-size: 25px;
+    padding: 20px 5px;
+    color: #f2f2f2;
+}
+.text-content h2 span{
+    font-size: 29px;
+    font-weight: 800;
+    color: #2053c1;
+}
+.content .dp {
+    width: 40%;
+    height: 100%;
+    display: flex; /* Use flex to control image alignment */
+    align-items: flex-end; /* Align image to the bottom */
+    justify-content: center;
+    overflow: hidden;
+}
+.dp img{
+    max-width: 100%;
+    height: auto;
+    object-fit: cover;
+}
+.container .media-icons{
+    display: flex;
+    margin-top: 20px;
+    align-items: center;
+}
+.media-icons .icon {
+    /* ... (rest of your icon styles remain the same) ... */
+    cursor: pointer;
+    height: 40px;
+    width: 40px;
+    padding: 10px 10px;
+    margin: 10px;
+    background: #f2f2f2;
+    text-align: center;
+    line-height: 20px;
+    font-size: 22px;
+    font-weight: 600;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+}
+/* ... (rest of your icon hover styles remain the same) ... */
+
+
+/* --- RESPONSIVE BREAKPOINTS --- */
+
+/* Tablet & Smaller Desktop (Max Width 1024px) */
+@media (max-width: 940px) {
+    header {
+        padding: 10px 20px;
+    }
+    header .menu {
+        width: 55%; /* Give menu slightly less space */
+    }
+    header .menu a {
+        font-size: 15px;
+    }
+    .content .text-content {
+        padding: 20px 30px;
+    }
+    .text-content h2 {
+        font-size: 24px;
+    }
+    .text-content h2 span {
+        font-size: 26px;
+    }
+    .text-content h3 {
+        font-size: 20px;
+    }
+}
+
+
+/* Mobile & Tablet (Max Width 768px) */
+@media (max-width: 800px) {
+    /* 1. Header Changes: Stack Menu/Button, or hide Menu */
+    header {
+        height: auto; /* Allow header to shrink */
+        flex-direction: column; /* Stack logo, menu, and buttons */
+        padding: 10px 20px 20px; /* Add padding to the bottom */
+    }
+
+    header .menu {
+        /* Hide the large menu on mobile, often replaced by a hamburger icon (JS required) */
+        display: none;
+    }
+
+    .buttons {
+        width: 100%; /* Take full width */
+        margin-top: 10px;
+        justify-content: center; /* Center the button */
+    }
+
+    /* 2. Content Changes: Stack Text and Image */
+    .content {
+        height: auto; /* Allow content to grow vertically */
+        flex-direction: column; /* Stack the two columns */
+        padding: 20px 0;
+    }
+
+    .content .text-content {
+        width: 90%; /* Take almost full width */
+        text-align: center; /* Center text for better mobile viewing */
+        padding: 20px;
+        order: 2; /* Put text content below the image */
+    }
+
+    .content .dp {
+        width: 80%; /* Make image container wider */
+        height: auto;
+        order: 1; /* Put image above text content */
+        margin-bottom: 20px;
+    }
+
+    .dp img {
+        max-height: 300px; /* Limit image height on small screens */
+    }
+
+    /* Adjust button alignment within text-content */
+    .text-content .buttons {
+        justify-content: center;
+    }
+
+    /* Center media icons */
+    .container .media-icons {
+        justify-content: center;
+    }
+}
+
+/* Small Mobile Phones (Max Width 480px) */
+@media (max-width: 480px) {
+    .container {
+        width: 100%; /* Full width on smallest screens */
+        height: 100%;
+        border-radius: 0;
+    }
+
+    .text-content h2 {
+        font-size: 20px;
+    }
+    .text-content h2 span {
+        font-size: 22px;
+    }
+    .text-content h3 {
+        font-size: 16px;
+    }
+}
